@@ -2,7 +2,6 @@
 layout: post
 title: "Five Years, One Architecture: How AI Reorganised Work"
 author: Kürşat Kutlu Aydemir
-date: 2026-11-29 18:00:00 +0300
 tags: ["AI", "History of AI", "Economy", "Organizations"]
 ---
 
