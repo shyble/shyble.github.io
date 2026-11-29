@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+  <title id="t">Milestones, 2017 to 2026</title>
+  <desc id="d">A timeline: the Transformer in 2017; scaling laws and GPT-3 in 2020; code assistants in 2021; ChatGPT in 2022; open weights and retrieval in 2023; long context and reasoning models in 2024; open reasoning and agents in 2025; the harness in 2026.</desc>
+  <rect width="760" height="300" rx="12" fill="#161b22"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="28" y="40" font-size="17" font-weight="600" fill="#e6edf3">Milestones, 2017 to 2026</text>
+    <line x1="40" y1="160" x2="720" y2="160" stroke="#30363d" stroke-width="3" stroke-linecap="round"/>
+    <!-- 2017: x 60; 2020..2026: x 180 + 80*(year-2020) -->
+    <g fill="#8b949e" font-size="13" text-anchor="middle">
+      <text x="60" y="186">2017</text><text x="180" y="186">2020</text><text x="260" y="186">2021</text><text x="340" y="186">2022</text>
+      <text x="420" y="186">2023</text><text x="500" y="186">2024</text><text x="580" y="186">2025</text><text x="660" y="186">2026</text>
+    </g>
+    <line x1="88" y1="160" x2="152" y2="160" stroke="#161b22" stroke-width="5" stroke-dasharray="4 6"/>
+    <g fill="#58a6ff">
+      <circle cx="60" cy="160" r="7"/><circle cx="180" cy="160" r="7"/><circle cx="260" cy="160" r="7"/><circle cx="340" cy="160" r="7"/>
+      <circle cx="420" cy="160" r="7"/><circle cx="500" cy="160" r="7"/><circle cx="580" cy="160" r="7"/><circle cx="660" cy="160" r="7"/>
+    </g>
+    <g stroke="#30363d" stroke-width="1.5">
+      <line x1="60" y1="150" x2="60" y2="106"/><line x1="260" y1="150" x2="260" y2="106"/><line x1="420" y1="150" x2="420" y2="106"/><line x1="580" y1="150" x2="580" y2="106"/>
+      <line x1="180" y1="196" x2="180" y2="222"/><line x1="340" y1="196" x2="340" y2="222"/><line x1="500" y1="196" x2="500" y2="222"/><line x1="660" y1="196" x2="660" y2="222"/>
+    </g>
+    <g font-size="14" fill="#e6edf3" text-anchor="middle">
+      <text x="60" y="80">The</text><text x="60" y="98">Transformer</text>
+      <text x="260" y="80">Code</text><text x="260" y="98">assistants</text>
+      <text x="420" y="80">Open weights,</text><text x="420" y="98">retrieval</text>
+      <text x="580" y="80">Agents, open</text><text x="580" y="98">reasoning</text>
+      <text x="180" y="242">Scaling laws,</text><text x="180" y="260">GPT-3</text>
+      <text x="340" y="242">ChatGPT</text><text x="340" y="260">(the interface)</text>
+      <text x="500" y="242">Long context,</text><text x="500" y="260">reasoning models</text>
+      <text x="660" y="242">The</text><text x="660" y="260">harness</text>
+    </g>
+  </g>
+</svg>
