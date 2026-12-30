@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kabardian Sounds — Shyble</title>
+<meta name="description" content="Interactive sound-meaning inventory of Kabardian (57 vowels and consonants) according to Ber Hikmet’s theory, with blind-judge balanced accuracy results.">
+<meta property="og:title" content="Kabardian Sounds — Shyble">
+<meta property="og:description" content="Interactive sound-meaning inventory of Kabardian according to Ber Hikmet’s theory, with blind-judge balanced accuracy results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shyble.github.io/kabardian-sounds/">
+<link rel="canonical" href="https://shyble.github.io/kabardian-sounds/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0c1210;
+  --bg-glow: rgba(95, 197, 159, 0.08);
+  --bg-dot: rgba(227, 235, 231, 0.06);
+  --surface: #141c19;
+  --surface-2: #1a2420;
+  --ink: #e4ede9;
+  --muted: #93a59e;
+  --line: #27332f;
+  --line-strong: #394a44;
+  --accent: #62cca5;
+  --accent-soft: #1a332a;
+  --accent-ring: rgba(98, 204, 165, 0.25);
+  --vowel: #a5a9ef;
+  --vowel-soft: #232648;
+  --ed: #e0b25a;
+  --ed-soft: #382b12;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 14px rgba(0, 0, 0, 0.20);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.62), 0 8px 24px rgba(0, 0, 0, 0.36);
+  --backdrop: rgba(4, 8, 6, 0.68);
+  --display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, var(--bg-glow), transparent 70%),
+    radial-gradient(var(--bg-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  color: var(--ink);
+  font: 15px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cy { font-family: var(--body); font-feature-settings: "case"; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+.page-head {
+  padding-block: clamp(28px, 5vw, 48px) 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.head-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.brand {
+  display: grid;
+  gap: 8px;
+  max-width: 68ch;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.brand h1 {
+  font-size: clamp(24px, 3.6vw, 36px);
+  line-height: 1.15;
+}
+
+.brand p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.home-link {
+  text-decoration: none;
+}
+
+.theme-btn {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Primary view tabs */
+.view-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 2px;
+}
+
+.view-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 4px 11px;
+  margin-right: 18px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.view-tab:hover {
+  color: var(--ink);
+}
+
+.view-tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.view[hidden] { display: none; }
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.search-wrap input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-wrap input::placeholder { color: var(--muted); }
+.search-wrap input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+
+.hint {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Fluid Sound Canvas */
+main {
+  padding-bottom: 64px;
+  display: grid;
+  gap: 34px;
+}
+
+.macro-section {
+  display: grid;
+  gap: 14px;
+}
+
+.macro-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.macro-head h2 {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.macro-head span {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.canvas-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.family {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 14px 14px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.family-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  padding-inline: 2px;
+}
+
+.family-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tile {
+  position: relative;
+  flex: 1 0 92px;
+  max-width: 150px;
+  min-height: 92px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 11px 9px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tile.is-vowel::before {
+  background: radial-gradient(circle at 85% 15%, var(--vowel-soft), transparent 68%);
+}
+
+.tile:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.tile.is-vowel:hover {
+  border-color: var(--vowel);
+}
+
+.tile:hover::before,
+.tile:focus-visible::before {
+  opacity: 0.9;
+}
+
+.tile-top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tile .g {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.tile .g.wide {
+  font-size: 16.5px;
+  line-height: 1.25;
+}
+
+.tile:hover .g {
+  color: var(--accent);
+}
+
+.tile.is-vowel:hover .g {
+  color: var(--vowel);
+}
+
+.tile .ipa {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.tile .c {
+  position: relative;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Footer */
+.page-foot {
+  border-top: 1px solid var(--line);
+  padding-block: 20px 36px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+/* Modal Dialog (native <dialog>, modern top-layer animation + scroll containment) */
+dialog {
+  margin: auto;
+  padding: 0;
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(86dvh, 780px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: var(--backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+  dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile, .tile::before, .tile .g, .tab, .theme-btn, .icon-btn {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s, background-color 0.16s, color 0.16s, box-shadow 0.18s, opacity 0.18s;
+  }
+  .tile:hover {
+    transform: translateY(-2px);
+  }
+  .tile:active {
+    transform: translateY(0);
+  }
+  dialog {
+    transform: translateY(10px) scale(0.97);
+  }
+  dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    dialog[open]:where(:not([data-closing])) {
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog, dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.dlg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.dlg-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dlg-pos {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.icon-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 9px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dlg-body {
+  padding: 22px 24px 26px;
+  display: grid;
+  gap: 22px;
+}
+
+/* Popup Hero (headline letter + technical info) */
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 22px;
+  align-items: center;
+}
+
+.hero-glyph {
+  font-family: var(--display);
+  font-size: clamp(54px, 9vw, 84px);
+  line-height: 1;
+  color: var(--accent);
+  grid-row: span 3;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  text-align: center;
+  min-width: 104px;
+}
+
+.hero-glyph.is-vowel {
+  color: var(--vowel);
+  background: var(--vowel-soft);
+}
+
+.hero-glyph.wide {
+  font-size: clamp(32px, 6vw, 48px);
+  padding: 16px 14px;
+}
+
+.hero h1 {
+  font-size: clamp(17px, 2.5vw, 21px);
+  line-height: 1.3;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.facts b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 13px;
+  background: var(--surface-2);
+}
+
+.chip.core {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.chip.core.is-vowel {
+  background: var(--vowel-soft);
+}
+
+.dlg-sec {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sec-head h2 {
+  font-size: 14.5px;
+}
+
+.badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.prose {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+ul.plain {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 14.5px;
+}
+
+.callout {
+  border-left: 3px solid var(--ed);
+  background: var(--ed-soft);
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  max-width: 68ch;
+}
+
+.callout b {
+  color: var(--ed);
+}
+
+.citation {
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Blind-judge balanced accuracy view */
+.acc-card {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px 24px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 16px;
+}
+
+.acc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.acc-top h2 {
+  font-size: clamp(17px, 2.2vw, 20px);
+}
+
+.acc-sub {
+  margin: 0;
+  max-width: 74ch;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.acc-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.acc-fact {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 13px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.acc-fact span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.acc-fact p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.acc-fact b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.acc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.keyline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.keyline span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.keyline i {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.chart {
+  display: grid;
+  gap: 4px;
+}
+
+.chart-axis {
+  display: grid;
+  grid-template-columns: minmax(110px, 165px) minmax(0, 1fr) 108px;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  padding: 0 10px 4px;
+}
+
+.chart-axis div:nth-child(2) {
+  display: flex;
+  justify-content: space-between;
+}
+
+.crow {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 7px 10px;
+  cursor: pointer;
+  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(110px, 165px) minmax(0, 1fr) 108px;
+  gap: 12px;
+  align-items: center;
+}
+
+.crow:hover {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.crow-id {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+}
+
+.crow-id .g {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.crow:hover .crow-id .g {
+  color: var(--accent);
+}
+
+.crow-id .c {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crow-bars {
+  display: grid;
+  gap: 4px;
+}
+
+.track {
+  position: relative;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.track .fill {
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.track .fill.alt {
+  background: var(--vowel);
+}
+
+.track .half {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 50%;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.45;
+}
+
+.crow-val {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.crow-val b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .chart-axis { display: none; }
+  .crow { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .crow-bars { grid-column: 1 / -1; grid-row: 2; }
+  .acc-card { padding: 18px 16px 20px; }
+}
+
+@media (max-width: 600px) {
+  .hint { display: none; }
+  .family { width: 100%; }
+  .tile { flex: 1 0 82px; min-height: 84px; padding: 9px 10px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero-glyph { grid-row: auto; justify-self: start; }
+  .dlg-body { padding: 18px 18px 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="page-head">
+    <div class="head-top">
+      <div class="brand">
+        <span class="eyebrow">Kabardian · Sound–Meaning Inventory</span>
+        <h1>Kabardian Sounds</h1>
+        <p>Every vowel and consonant in Kabardian, arranged in phonetic families according to Ber Hikmet’s sound-meaning theory. Click any sound to explore its phonetic details, core meanings, and usage.</p>
+      </div>
+      <div class="head-actions"><a href="/" class="theme-btn home-link">← Home</a></div>
+    </div>
+
+    <nav class="view-nav" role="tablist" aria-label="Page sections">
+      <button type="button" class="view-tab" role="tab" id="tab-sounds" data-view="sounds" aria-selected="true" aria-controls="v-sounds">Sounds</button>
+      <button type="button" class="view-tab" role="tab" id="tab-accuracy" data-view="accuracy" aria-selected="false" aria-controls="v-accuracy">Per sound: blind-judge balanced accuracy</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view" id="v-sounds" role="tabpanel" aria-labelledby="tab-sounds">
+      <div class="controls" style="margin-bottom:24px">
+        <div class="tabs" role="group" aria-label="Filter sound category">
+          <button type="button" class="tab" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="tab" data-cat="vowel" aria-pressed="false">Vowels</button>
+          <button type="button" class="tab" data-cat="consonant" aria-pressed="false">Consonants</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="q" placeholder="Filter by letter or meaning (e.g. н, eye, п)…" aria-label="Filter sounds">
+        </div>
+        <span class="hint">Click a tile · Use ← / → inside popup</span>
+      </div>
+      <div id="canvas" style="display:grid;gap:34px" aria-live="polite"></div>
+    </section>
+
+    <section class="view" id="v-accuracy" role="tabpanel" aria-labelledby="tab-accuracy" hidden>
+      <div class="acc-card">
+        <div class="acc-top">
+          <h2>Per sound: blind-judge balanced accuracy</h2>
+          <div class="tabs" role="group" aria-label="Sort accuracy chart">
+            <button type="button" class="tab sort-tab" data-sort="abstract" aria-pressed="true">Sort: abstract</button>
+            <button type="button" class="tab sort-tab" data-sort="full" aria-pressed="false">Sort: full</button>
+            <button type="button" class="tab sort-tab" data-sort="order" aria-pressed="false">Book order</button>
+          </div>
+        </div>
+        <p class="acc-sub">In a blind pairwise test, a judge sees only a word’s English gloss, the hidden sound’s position, and two coded meaning networks (the true sound vs. a decoy). Bars show balanced accuracy = (hit rate when present + reject rate when decoy) / 2, so broad networks picked often even as decoys (like н) are not inflated over narrow ones (like м). Click any sound to open its card.</p>
+        <div class="acc-meta">
+          <div class="acc-fact">
+            <span>Held-out words</span>
+            <p><b>740</b> thematic Kabardian words (anatomy, society, plants, animals, colours, time, weather; 1,378 items) from Ber Hikmet’s <i>Etüd ve Öğrenim Kitabı</i>, translated to English — including <b>337</b> words (651 items) never used as examples in either book.</p>
+          </div>
+          <div class="acc-fact">
+            <span>Meaning networks</span>
+            <p>Condensed from <b>1,280</b> claims across both books (<i>Etüd ve Öğrenim Kitabı</i> and <i>Anlamak &amp; Düşünmek</i>) with every Kabardian letter and word removed. The abstract control further removes all concrete referents.</p>
+          </div>
+          <div class="acc-fact">
+            <span>Overall accuracy</span>
+            <p>Blind judge (Claude Sonnet; chance 50%): <b>73.2%</b> overall (<b>69.3%</b> unseen) with full networks, and <b>57.9%</b> unseen (<b>60.4%</b> first consonant) with abstract meanings only. Showing the 32 consonants with ≥ 12 items.</p>
+          </div>
+        </div>
+        <div class="acc-bar">
+          <div class="keyline">
+            <span><i style="background:var(--accent)"></i>Full meaning network · held-out words</span>
+            <span><i style="background:var(--vowel)"></i>Abstract meanings only · never-used words</span>
+            <span>Vertical line = 50% (zero lift)</span>
+          </div>
+        </div>
+        <div class="chart" id="acc-chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <span id="foot-cite"></span>
+    <span>Editorial IPA annotations are standard Kabardian phonology added for reference.</span>
+  </footer>
+</div>
+
+<dialog id="sound-dialog" closedby="any" aria-labelledby="dlg-title">
+  <div class="dlg-bar">
+    <div class="dlg-nav">
+      <button type="button" class="icon-btn" id="dlg-prev" aria-label="Previous sound">←</button>
+      <button type="button" class="icon-btn" id="dlg-next" aria-label="Next sound">→</button>
+      <span class="dlg-pos" id="dlg-pos"></span>
+    </div>
+    <button type="button" class="icon-btn" id="dlg-close" aria-label="Close popup">Close ✕</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<!--DATA:START-->
+<script>window.__SOUNDS__={"citation":"Ber Hikmet, Ses Anlamsal Temelinden Adıgece (Çerkezce) Etüd ve Öğrenim Kitabı, Ankara 2007","sounds":[{"id":"ы","letter":"ы","type":"vowel","group":"ы, Ӏы","ipa_editorial":"ə","book_pronunciation":"Turkish 'ı'; the sound of a natural exhalation.","criterion":"basic functional","core":["origin","nucleus of all vowels","original/static state"],"meaning_en":"The minimal, most economical vowel, produced by natural breath without effort. It is the nucleus from which all other vowels develop and the vowel through which every consonant becomes a sound unit in its original value. A consonant + ы is that consonant's 'original meaning'. Has no meaning on its own and never starts a word.","functions":["Default syllabifier of consonants (consonant in original value).","Return from э to ы = stopping of motion, return to the original."]},{"id":"Ӏы","letter":"Ӏы","type":"vowel","group":"ы, Ӏы","derived_from":"ы (limitation)","ipa_editorial":"ʔə","book_pronunciation":"ы cut at the start: 'I, ı'.","core":["cancellation","negation"],"meaning_en":"Limiting the minimal vowel cannot be a step forward; it removes its originality, i.e. a cancellation rather than a change. Found only in some dialects as a negation affix; elsewhere written Ӏы arises from sound changes (Ӏэ + ы → Ӏы)."},{"id":"э","letter":"э","type":"vowel","group":"э, Ӏэ, а","ipa_editorial":"a (short)","book_pronunciation":"Between Turkish 'a' and 'e', accompanying natural breath.","criterion":"basic functional","core":["time","motion","displacement","arrow of time","ordinate"],"meaning_en":"Born by increasing the breath and mouth-opening of ы; the first motion and expansion. It functions as functional time, the 'arrow of time': any syllable ending in э expresses motion, displacement, ongoing process. It moves the meaning of the sound it follows as far as that sound allows. In the coordinate model it is the ordinate (the basic variable). Has no meaning alone and never starts a word.","functions":["Suffix-vowel making a sound's meaning temporal/ongoing.","Its plural is а."]},{"id":"Ӏэ","letter":"Ӏэ","type":"vowel","group":"э, Ӏэ, а","derived_from":"э (limitation)","ipa_editorial":"ʔa","book_pronunciation":"э cut at the start; a short 'a'.","core":["time interval","segment of time"],"meaning_en":"The limit of functional time is a time interval: any measurable, graspable piece of time (an instant or a long period) within which functional time works and which it can bring to an end. A passed interval is Ӏа."},{"id":"а","letter":"а","type":"vowel","group":"э, Ӏэ, а","derived_from":"э (doubled / summed: а → ээ)","ipa_editorial":"aː","book_pronunciation":"Turkish 'a', long.","core":["non-functional time/space","past","distance","plural of э"],"meaning_en":"A doubled э: time that is not currently functioning - mostly the past, also the not-yet-come future - and by extension any space outside the observer's reach. After a consonant it shows that consonant's meaning as not (yet / any longer) in operation. It is a temporal concept, not a spatial one; for an observer, the density of time-arrows that do not reach them (эээ...) is 'а'.","functions":["Past tense marker.","Plural of э.","Distance from the speaker/observer."]},{"id":"и","letter":"и","type":"vowel","group":"и, Ӏи, й, е, Ӏе, я","ipa_editorial":"jə / i","book_pronunciation":"Turkish 'i', read 'yı'.","number":8,"core":["space","place","realisation","showing/pointing","abscissa"],"meaning_en":"Born perpendicular to э: what time realises at each point, i.e. spatial dimension, place, the field where everything becomes visible. It shows the meaning of every sound before or after it. Unlike ы and э it has meaning on its own, can stand as a word and start a word; alone it refers to something spatially ('its, his, her'). It also expresses the number 8 (stepping out of the completed block of 7 into a new state).","functions":["Pointing/possessive (3rd person 'its').","Locative 'in, inside'.","иэ (е) = direction toward."]},{"id":"Ӏи","letter":"Ӏи","type":"vowel","group":"и, Ӏи, й, е, Ӏе, я","derived_from":"и (limitation)","ipa_editorial":"ʔi","book_pronunciation":"и cut at the start: 'İ, i'.","core":["fixed/absolute space","'what-ness' of a possible being"],"meaning_en":"Limiting и removes its ability to point at a visible being; what remains points to the spatial domain a possible being would belong to - not yet a being, only a 'what'. It is a fixed, absolute и. Its only genuine use is the word Ӏис; other written Ӏи come from sound changes (e.g. Ӏихын = Ӏэ-и-хы-н 'take from the hand')."},{"id":"й","letter":"й","type":"vowel","group":"и, Ӏи, й, е, Ӏе, я","derived_from":"и without its ы","ipa_editorial":"j","book_pronunciation":"'yı' without the 'ı'; a short, sharp 'i'.","criterion":"effective functional","core":["sharpened и","abscissal boost"],"meaning_en":"The effect-form of и, appearing word-finally when the preceding sound already makes syllabification possible. Same function as и but sharper and faster; after a vowel it gives an abscissal ('tangent') increase, doing и's job. Most often after э, и, е."},{"id":"е","letter":"е","type":"vowel","group":"и, Ӏи, й, е, Ӏе, я","ipa_editorial":"ja (иэ) / aj (эи)","book_pronunciation":"'ye' alone/initially; 'ey' inside words. Writes two different syllables: иэ and эи.","core":["direction toward (иэ)","relation","sudden raising/showing (эи)"],"meaning_en":"Two syllables share one letter. (1) е = иэ: и moving along э, an abscissa running in the ordinate direction - orientation, direction toward something, relation. It can stand alone, start a word (shaping the following meaning as 'directed toward') or end a word (sending it off to where it can go). (2) е = эи: a liaison of э + и inside words; after a temporal э, the и gives a sudden rise, showing the being abruptly; often needs an extra й (e.g. хуей). The эи form has no independent meaning and is 'syllable functional'.","functions":["Prefix of direction/relation toward an object (е-).","3rd person present of transitive verbs (ещӀ 'he does')."]},{"id":"Ӏе","letter":"Ӏе","type":"vowel","group":"и, Ӏи, й, е, Ӏе, я","derived_from":"е (иэ) limitation; also Ӏи + э","ipa_editorial":"ʔe","book_pronunciation":"е cut at the start: 'E, e'.","core":["bad","non-relation","blocking","negative"],"meaning_en":"Limiting е (direction/relation) gives a sound of non-direction and non-relation: what is not in harmony with beings and becoming, blocking and disabling the system of relation. Read as Ӏиэ, it is an absolute abscissa moving in time, which 'uproots' the system where beings are visible. In both derivations its meaning is negative."},{"id":"я","letter":"я","type":"vowel-syllable","group":"и, Ӏи, й, е, Ӏе, я","derived_from":"иа (plural of и and of е)","ipa_editorial":"jaː","book_pronunciation":"'ya'.","core":["plural of и / е","their","distant plural place"],"meaning_en":"Not a sound unit but the plural of и and е (иэа → иа). It expresses a plural place far from the observer/speaker and the directed actions of those there."},{"id":"у","letter":"у","type":"vowel","group":"у, Ӏу, о","ipa_editorial":"wə / u","book_pronunciation":"Turkish 'u', long.","gender":"masculine","core":["opening","unfolding","development","function","masculine"],"meaning_en":"The function f(э) linking time (э) and space (и): it fills the region between them, with a spherical/curved geometry. Everywhere it appears there is an opening/unfolding. It has meaning alone, can start a word. It is a masculine sound (in contrast to feminine б)."},{"id":"Ӏу","letter":"Ӏу","type":"vowel","group":"у, Ӏу, о","derived_from":"у (limitation)","ipa_editorial":"ʔu","book_pronunciation":"A relatively short, clipped 'u'.","core":["edge","tip","end","mouth/entrance of a whole"],"meaning_en":"Limit of the function у, like taking the limit of part of a function: the tip, an edge section, the entry-exit section of an opening or whole."},{"id":"о","letter":"о","type":"vowel","group":"у, Ӏу, о","derived_from":"эу (fast pronunciation)","ipa_editorial":"wa / o","book_pronunciation":"Turkish 'o', long; like Greek omega.","core":["now","present-tense marker","subjective origin"],"meaning_en":"A liaison of э + у in fast speech (сэукӀуэ → сокӀуэ). It is the opening (у) of functional time (э): the 'now', the birth-point of a function. It marks the present tense inside words but does not itself mean 'now'. Like ы it is an origin, but the subjective origin of 'now'. Never alone or word-initial.","functions":["Present-tense marker inside verbs."]},{"id":"с","letter":"с","type":"consonant","group":"с, цӀ, ц, з, дз","ipa_editorial":"s","book_pronunciation":"Turkish 's'.","criterion":"generative first","core":["contact","touch","tangency","reaching","burning","ground of all becoming"],"meaning_en":"A continuous sound; the basis of all becoming and of beings coming into view and continuing to exist. It expresses every kind of contact, tangency, touching, gathering, reaching - up to absolute contact, which is burning. Inner events (including thinking) and outward relations are all 'с' events. A being in constant contact with all that happens is in a permanent 'с' state, hence the 1st person сэ."},{"id":"цӀ","letter":"цӀ","type":"consonant","group":"с, цӀ, ц, з, дз","derived_from":"с made unpronounceable","ipa_editorial":"tsʼ","book_pronunciation":"Ejective 'ts'' .","criterion":"generative first","core":["nothing","nothingness","non-existence"],"meaning_en":"The point where с's contact/burning does not happen: what does not enter becoming, outside time - 'nothing'. It builds meanings of nothingness and non-existence, shrinking and dissolving, and things not being as they should. It has no meaning on its own. Notably, man the 'knower' is named on this base: цӀыху 'human', цӀыхун 'to know (a person)'."},{"id":"ц","letter":"ц","type":"consonant","group":"с, цӀ, ц, з, дз","derived_from":"с made difficult","ipa_editorial":"ts","book_pronunciation":"Between 's' and 'ts'.","criterion":"fixed meaning only","core":["hair","fur","feather"],"meaning_en":"A state where a being's quality changes or disappears; its single meaning is hair/fur/feather - something that left a living being and became lifeless. The book's example of a sound with only a fixed meaning and no generative semantic range."},{"id":"з","letter":"з","type":"consonant","group":"с, цӀ, ц, з, дз","ipa_editorial":"z","book_pronunciation":"Turkish 'z'.","number":1,"criterion":"fixed meaning first","core":["one","unity","joining","meeting","reflexive (self-to-self)"],"meaning_en":"Harder than с, continuous. Means 'one': oneness, uniting, reuniting, encountering, meeting - mutually related states - and reflexive/reciprocal actions."},{"id":"дз","letter":"дз","type":"consonant","group":"с, цӀ, ц, з, дз","ipa_editorial":"dz","book_pronunciation":"Between 'd' and 'z'.","core":["throwing (a whole)","hurling","displacement as a whole"],"meaning_en":"Between д and з, combining з's whole/'one' with д's hardness/unity. Expresses throwing something as a whole, every kind of throw, and actions on that image."},{"id":"гъ","letter":"гъ","type":"consonant","group":"гъ, гъу, гь-дж, гу, г","ipa_editorial":"ʁ","book_pronunciation":"Turkish 'ğ'; a throaty sound from within.","core":["potential of action","start/stop of action","inner (silent) action","causation (гъэ)"],"meaning_en":"The source of all 'acting': an immanent potential for action, the beginning or end of an action, outside the functional field of action. Its verb гъын is 'to cry' - an inner, silent, non-expansive action. Its temporal form гъэ produces actual action: causatives 'make do, have done'.","functions":["гъэ- = causative prefix ('make/cause to')."]},{"id":"гъу","letter":"гъу","type":"consonant","group":"гъ, гъу, гь-дж, гу, г","derived_from":"гъ + у","ipa_editorial":"ʁʷ","book_pronunciation":"'ğu'.","core":["inner whole of a being","potential power","sphere/orb of a being","idea","nest"],"meaning_en":"The opening of гъ - not a physical opening but the immanent whole of a being able to act; its potential power. It is the 'orb' from which a being's nest emerges - the being's idea. гъуэ is 'nest/den', and from that 'fitness, appropriateness' (finding one's place and time). Verb гъун 'to dry'."},{"id":"гь-дж","letter":"дж (гь)","type":"consonant","group":"гъ, гъу, гь-дж, гу, г","ipa_editorial":"dʒ / ɡʲ","book_pronunciation":"дж = Turkish 'c' [dʒ]; гь = Turkish 'g' (heard in speech, written in Adyghe alphabet). Interchangeable in Kabardian today.","criterion":"fixed meaning first","core":["realisation","performing","studying","reading","calling"],"meaning_en":"Sounds of realisation/actualisation: doing, studying, completing (a reading), reading aloud, calling out. джын 'to perform, study'; джэн 'to be studying; to call'."},{"id":"гу","letter":"гу","type":"consonant","group":"гъ, гъу, гь-дж, гу, г","derived_from":"гь + у","ipa_editorial":"ɡʷ","book_pronunciation":"'gu'.","criterion":"fixed meaning first","core":["continuous realisation","field of realisation","heart"],"meaning_en":"Opening of гь-дж: continuous realisation, or the thing/field continuously realised. Because everything is always in realisation, it has many meanings; the heart - an organ that is always active - is named with it."},{"id":"г","letter":"г","type":"consonant","group":"гъ, гъу, гь-дж, гу, г","ipa_editorial":"ɣ","book_pronunciation":"Between 'g' and 'ğ'; continuous like гъ.","core":["pressure","swelling","powerful excess of realisation"],"meaning_en":"A strong state or realisation that creates pressure; swelling, bulging. No meaning alone; гын = powdered active substances (ground thyme, cinnamon, mint) and gunpowder."},{"id":"д","letter":"д","type":"consonant","group":"д, т, тӀ","ipa_editorial":"d","book_pronunciation":"Turkish 'd'.","core":["wholeness","hardness","power","togetherness","being inside","gap / in-between","the unknown"],"meaning_en":"Close to дз. Builds 'wholeness and hardness', 'power', 'unity, togetherness, being within', and gradually 'gap, interval, the unknown'. A wide semantic range though not a word by itself. дын 'to sew (something one is inside)'; дэ = 'we' (a group one is inside) and 'walnut' / hard-shelled things."},{"id":"т","letter":"т","type":"consonant","group":"д, т, тӀ","ipa_editorial":"t","book_pronunciation":"Turkish 't'; softer than д.","core":["going out of a whole","giving","transcending","vertical stance/motion","transcendent power"],"meaning_en":"Soft counterpart of д: coming out of or giving from a whole, a kind of surpassing, an upright stance and vertical movement; a power that surpasses (transcendent force). Verb тын 'to give, dedicate'."},{"id":"тӀ","letter":"тӀ","type":"consonant","group":"д, т, тӀ","ipa_editorial":"tʼ","book_pronunciation":"Ejective 't''.","gender":"masculine","core":["immanent power","penetration","inner division","multiplication","masculine"],"meaning_en":"Where д's qualities turn into the inner action of the whole: unlike т (going out of a whole), the action happens inside it. A power that penetrates a being or arises within it; inner division and therefore multiplication. As the reason for multiplying, it carries a masculine quality."},{"id":"ж","letter":"ж","type":"consonant","group":"ж, жь","ipa_editorial":"ʒ","book_pronunciation":"Turkish 'j' [ʒ]; high-frequency.","core":["sudden change","high speed","connection to origin","uninterrupted continuity","genetic"],"meaning_en":"High speed, sharp processes, sudden coming-into-being; fast change and linkage, connection of a change back to its origin, continuity that never disappears from the origin on; 'generative/genetic' - the author links it to 'gen/jen'. жын 'to freeze'; жэн 'to run, flow'."},{"id":"жь","letter":"жь","type":"consonant","group":"ж, жь","ipa_editorial":"ʑ","book_pronunciation":"Broad/lisped 'j'.","core":["unceasing motion","not in the present","old / past","early","mouth"],"meaning_en":"Motion that is continuous but not in the present: ceaseless activity, always running, without staying in the present time or a fixed place. жьы alone = 'old, aged' and also 'early' (not at the intended time). жьын = 'be old; be early; to comb'. жьэ = 'mouth' (a constantly moving thing); жьэн = 'to cook, roast' (and 'pass')."},{"id":"щ","letter":"щ","type":"consonant","group":"щ, щӀ, ш","ipa_editorial":"ɕ","book_pronunciation":"Broad, lisped 'ş' (lower and hissier than с).","number":3,"criterion":"fixed meaning first","core":["being","existence","existent","time and place","location / fitness","three","completed (final -щ)"],"meaning_en":"Continuous like с: what continuously exists within с's continuity - the concept of being and the existent. At the start or inside a word: being and existing, time and place, location and suitability, how things ought to be. With э: displacement/change of these. At word end: the act is completed and real - acting as an assertive copula ('it is / was so'). щы alone = 'three'.","functions":["Final -щ = completed, assertive ('it is / was so').","Location: 'there, at'."]},{"id":"щӀ","letter":"щӀ","type":"consonant","group":"щ, щӀ, ш","ipa_editorial":"ɕʼ","book_pronunciation":"Ejective of the broad 'ş'.","criterion":"fixed meaning first","core":["ground","earth","place","concrete being","doing/making","new","knowledge"],"meaning_en":"щ compressed/folded into a unit: the concrete state of the existent and its ground of existence. щӀы = 'earth, ground, place'; щӀын 'to do/make' (a practice rooted in place); щӀэ = 'new'; щӀэн = 'to be doing; knowledge, to know'. Practical knowledge: man knows what he makes and can make what he knows.","functions":["щӀэ- = 'under' (locative prefix, e.g. щӀэлъхьэн 'put under')."]},{"id":"ш","letter":"ш","type":"consonant","group":"щ, щӀ, ш","ipa_editorial":"ʃ","book_pronunciation":"Turkish 'ş'.","core":["product / output of a being","sap, milk","offspring","carrying along, leading","horse"],"meaning_en":"What forms in and comes out of an existent: plant sap, an animal's milk or young. These outputs are continuous, natural flows, so 'carrying on, leading away, taking along' are built on ш; the horse (a 'carrier') is шы (шэ-ы)."},{"id":"к-ч","letter":"к (ч)","type":"consonant","group":"к-ч, ку, кӀ, кӀу","ipa_editorial":"kʲ / tʃ","book_pronunciation":"к = thin Turkish 'k'; ч = Turkish 'ç'. Kabardian writing uses ч; the book uses к.","core":["snap","break off","crack","stick/twig"],"meaning_en":"Sharp, single-burst sounds: breaking off and cracking. кы = a twig broken off a branch; кэн = 'to crack'."},{"id":"ку","letter":"ку","type":"consonant","group":"к-ч, ку, кӀ, кӀу","derived_from":"к + у","ipa_editorial":"kʷ","book_pronunciation":"'ku'.","criterion":"fixed meaning first","core":["inside","core","kernel","middle","centre"],"meaning_en":"A twig (кы) is a thin object whose inside can be ignored; adding the opening у brings out the 'inside': interior, kernel, middle region, centre."},{"id":"кӀ","letter":"кӀ","type":"consonant","group":"к-ч, ку, кӀ, кӀу","ipa_editorial":"kʲʼ / tʃʼ","book_pronunciation":"Ejective 'k''.","core":["sprouting","growing out","emerging through a narrow gap","end, tail (кӀэ)"],"meaning_en":"Specialised on a plant emerging through a crack in the soil and growing: meanings of a shoot's growth. Growth continues in time but also ends in time, so кӀэ = 'end, finish, tail'. Wide semantic range from this base."},{"id":"кӀу","letter":"кӀу","type":"consonant","group":"к-ч, ку, кӀ, кӀу","derived_from":"кӀ + у","ipa_editorial":"kʷʼ","book_pronunciation":"'k'u'.","criterion":"generative first","core":["harmony potential","parallelism","walking/going"],"meaning_en":"Opening of кӀ: several ongoing processes in relation, which requires a potential for harmony - parallelism. Not a meaning by itself; it needs a relation: екӀун 'to suit'. With э it sets parallel harmonious motion going - two legs moving in parallel: кӀуэн 'to walk, go'."},{"id":"къ","letter":"къ","type":"consonant","group":"къ, къу","ipa_editorial":"q","book_pronunciation":"Throaty 'k' (kh/gh).","criterion":"generative only","core":["coming into being","emergence (point of)","birth","disappearance"],"meaning_en":"Expresses the basic emergence, the birth of a state or being - the beginning of existence - but not the being's activities, so it names neither a being nor an action. Correspondingly it can also express a state's disappearance (positive emergence / negative vanishing). The book's only purely generative sound: neither къэ nor къын yields a word, yet it is widely used.","functions":["къэ- prefix (hither / coming into being), e.g. къэлъхун 'to give birth', къэублэн 'to begin'."]},{"id":"къу","letter":"къу","type":"consonant","group":"къ, къу","derived_from":"къ + у","ipa_editorial":"qʷ","book_pronunciation":"'khu'.","core":["attachment to the source","handle","edge","mountain","son/child (къуэ)","valley"],"meaning_en":"Opening of the emergence-point: what emerged remains connected to or dependent on what it came from. къу = a handle attached to a whole, a grip, an edge; mountains, which rise from the earth and stay attached to it like handles. With э: beings that became independent and gained their own time - a child separated from the mother (къуэ 'son'), and the valley between two mountains."},{"id":"кхъ","letter":"кхъ","type":"consonant","group":"кхъ, кхъу","ipa_editorial":"q͡χ","book_pronunciation":"Pharyngeal-throaty 'k' (kğh).","criterion":"generative first","core":["point of emergence/vanishing grounded in substance","grave"],"meaning_en":"A blend of къ and хъ: the emergence (hence also vanishing) point of къ with an underlying хъ (substance) quality. No meaning alone; кхъэ = 'grave'. A disappearing sound with few words, so its meaning is hard to pin down."},{"id":"кхъу","letter":"кхъу","type":"consonant","group":"кхъ, кхъу","derived_from":"кхъ + у","ipa_editorial":"q͡χʷ","book_pronunciation":"'kğhu'.","criterion":"generative first","core":["basic nourishment (tentative)","pig"],"meaning_en":"Opening of кхъ; possibly used for basic foods useful to human growth, but too few words survive for certainty. кхъуэ = 'pig'."},{"id":"хъ","letter":"хъ","type":"consonant","group":"хъ, хъу","ipa_editorial":"χ","book_pronunciation":"A rasping 'h'.","core":["substance","ground / foundation","net"],"meaning_en":"Made like cleaning/sweeping the inside of the mouth; it clearly functions as 'foundation' and 'substance'. хъы = 'net'. From cosmic origins to every kind of becoming, it expresses the ground from which becoming starts."},{"id":"хъу","letter":"хъу","type":"consonant","group":"хъ, хъу","derived_from":"хъ + у","ipa_editorial":"χʷ","book_pronunciation":"Rasping 'h' + 'u'.","gender":"masculine","criterion":"fixed meaning first","core":["becoming","being","positive","male / masculine","maturing","(with э) spoiling"],"meaning_en":"Opening (у) from substance (хъ): becoming and being - 'be, becoming, positive, ripening, male, masculine'. хъун = 'to become; it's ok'. With э: positive things continuing in time, but also what has become changing with time, i.e. spoiling/being negated (хъуэ, хъуэн)."},{"id":"х","letter":"х","type":"consonant","group":"х, ху","ipa_editorial":"x","book_pronunciation":"Near 'h'; like the roar of the sea.","number":6,"core":["sea","descending","falling down","sea level / horizontal","plural (хэ)"],"meaning_en":"хы = 'sea'. It means falling onto the ordinate axis: from the baseline of sea level, every downward action - falling, descending. хэ: something staying at the same level without losing its nature while moving along - synchronic spread - so хэ expresses plurality and multitude (and 'among, into').","functions":["-хэ = plural suffix.","хэ- = 'among, into (a mass)' prefix."]},{"id":"ху","letter":"ху","type":"consonant","group":"х, ху","derived_from":"х + у","ipa_editorial":"xʷ","book_pronunciation":"'x' + 'u'.","criterion":"fixed meaning first","core":["steady continuation","driving/herding","duration"],"meaning_en":"Opening of х's homogeneous continuity: steady, regular continuing - all kinds of continuation and duration. хун = 'to drive (herd), to continue'."},{"id":"хь","letter":"хь","type":"consonant","group":"хь","ipa_editorial":"ħ","book_pronunciation":"A pressed/throaty 'h' (doubled h).","criterion":"fixed meaning first","core":["carrying a load","bearing","ongoing work","human / primordial human (хьэ)"],"meaning_en":"The sound a person makes straining under a load. хьын = 'to carry, take away'; from there, ongoing work and states. хьэ: a being that does this carrying - used for 'human, humanoid, primitive/early human, ancestor, sacred person'. The author suggests хьэ was humankind's self-name before calling itself цӀыху ('the knower').","editor_note":"Book 1 does not mention 'dog'. Book 2 (Anlamak & Düşünmek) does: хьэ was early man's self-name, later shifted to 'no' (хьэӀэ, хьэуэ), to the dog and to barley, and became a prefix giving names an ancient/sacred tone."},{"id":"л","letter":"л","type":"consonant","group":"лъ, л, лӀ","ipa_editorial":"ɮ","book_pronunciation":"Turkish 'l'.","criterion":"fixed meaning first","core":["soft smooth layer","covering tissue","flesh/meat","sliding along","continuing"],"meaning_en":"The soft, smooth, slippery layer over something; the layer wrapping a being. лы = 'meat, flesh'. With э: actions on this layer - acting on slippery ground, running along a line, looseness, painting/colouring, continuing."},{"id":"лъ","letter":"лъ","type":"consonant","group":"лъ, л, лӀ","ipa_editorial":"ɬ","book_pronunciation":"Lisped 'l'.","criterion":"fixed meaning first","core":["blood","tissue","organ","organism","potential of organisation"],"meaning_en":"Like л but less slippery: what builds flesh and tissue from the inside - blood (лъы). Since blood builds tissue, its temporal form лъэ = 'tissue, organ, organism'. лъ is the potential from which tissue, organ and every organisation arises."},{"id":"лӀ","letter":"лӀ","type":"consonant","group":"лъ, л, лӀ","ipa_editorial":"ɬʼ","book_pronunciation":"Ejective 'l'' / ejective lisped 'l'.","core":["mature organism","complete grown body","man","death (лӀэн)","maturity"],"meaning_en":"Compressed form of л/лъ: a completed, matured organism. лӀы = 'man' (today 'adult male', but originally a body that completed its growth regardless of sex, i.e. a middle-aged person). What time brings to such a being is death: лӀэн 'to die'."},{"id":"п","letter":"п","type":"consonant","group":"п, пӀ, б","ipa_editorial":"p","book_pronunciation":"Turkish 'p'.","criterion":"generative first","core":["outside but in contact","outer edge","tip","nose (пэ)"],"meaning_en":"Not within a being's scope, but related to it at its edge: its end, beginning or any outer boundary point - external contact with something defined. Not a word on its own; пэ = 'tip, edge, nose'.","functions":["пы- prefix: at the tip/end of (пылъхьэн 'hang on the end of')."]},{"id":"пӀ","letter":"пӀ","type":"consonant","group":"п, пӀ, б","ipa_editorial":"pʼ","book_pronunciation":"Ejective 'p''.","criterion":"fixed meaning first","core":["surrounding / encompassing","nourishing / feeding","bed / cradle","crushing"],"meaning_en":"п pressed and strengthened: the point contact becomes contact with the whole perimeter - encircling and containing, which gives meanings from feeding/nourishing to crushing. пӀын 'to feed, raise'; пӀэ = a place of feeding: nest, bed."},{"id":"б","letter":"б","type":"consonant","group":"п, пӀ, б","ipa_editorial":"b","book_pronunciation":"Turkish 'b'.","gender":"feminine","criterion":"generative first","core":["related (relational) opening","being nourished / contained","baby","much (бэ)","feminine"],"meaning_en":"Continues п → пӀ: the encircled, contained, nourished being. бын = a 'baby, young, child' (the nourished one). бэ = 'much, many' (displacement of this). б is a 'related opening': an opening that arises within a relation, unlike у's self-originating opening. у is masculine; б is feminine."},{"id":"ф","letter":"ф","type":"consonant","group":"ф, фӀ, в","ipa_editorial":"f","book_pronunciation":"Turkish 'f'.","core":["inner dynamic power of a being","ability (-фын)","skin / surface (фэ)","appearance / quality","friction","rotting (фын)"],"meaning_en":"Friction and use of force; the power a being produces from its own means, especially living beings. Capability and adequacy from inner dynamism; the appearance and quality that results. фэ = 'skin, cover', also outward quality. But inner dynamism can fail: фын = no positive unfolding, i.e. 'to rot'. As a suffix on a verb it adds 'can, be able to' (хъуфын 'can become').","functions":["-фын / -фы- = ability suffix ('can')."]},{"id":"фӀ","letter":"фӀ","type":"consonant","group":"ф, фӀ, в","ipa_editorial":"fʼ","book_pronunciation":"Ejective 'f''.","criterion":"fixed meaning first","core":["good","positivity","realised positive capacity"],"meaning_en":"ф pressed and strengthened: a completed, realised positivity - both the positive result and the being that makes it possible. фӀы = 'good'; every kind of positivity is built on it.","functions":["фӀэ- prefix: on, attached to (фӀэлъхьэн 'attach, hang on')."]},{"id":"в","letter":"в","type":"consonant","group":"ф, фӀ, в","ipa_editorial":"v","book_pronunciation":"Turkish 'v'; a hard 'f' with more lip vibration.","core":["turning inside out","mixing","boiling","ploughing","overturning"],"meaning_en":"Goes beyond ф's positive qualities: those qualities turning inside out and mixing - every kind of overturning and mixing, including boiling. вын, вэн = 'to boil; keep boiling; overturn; plough the soil'."},{"id":"м","letter":"м","type":"consonant","group":"м, н","ipa_editorial":"m","book_pronunciation":"Turkish 'm'; minimally nasal.","criterion":"fixed + generative + functional","core":["the first consonant","pointing / identifying","affirmation and negation","offering ('here, take!')","self-running process (3rd person)","smell (мэ)"],"meaning_en":"Arises together with ы when breath leaves through the nose with the mouth closed, so it is the first consonant. Like natural ы-interjections it gives affirmation/denial, question, surprise and joy; pointing at, identifying and showing something, offering and accepting. мыр, мор, мыбы, мис, мес point in various ways; мэ = 'smell' and 'here, take it!'. It expresses things happening by themselves - natural processes, a 3rd person's own state. Word-initially it makes a meaning run by itself (мэз 'forest', мазэ 'moon/month', мэш 'millet', мэкъу 'hay'); word-finally it points at the word's meaning so it is understood fully."},{"id":"н","letter":"н","type":"consonant","group":"м, н","ipa_editorial":"n","book_pronunciation":"Turkish 'n'; nasal.","gender":"feminine","criterion":"fixed + generative + functional","core":["first reaction / response","beginning (overture) and end (finale)","infinitive","source / eye (нэ)","feminine"],"meaning_en":"Follows м: the first reaction to what м identified - a response, the first move toward it. Hence beginning and finale. A word starting with н works from a beginning (ныджэ 'shore', the start of the land); a word ending in н is brought to a finale, which is why -н is the infinitive. Inside a word it adds nothing; it closes what precedes and opens what follows. No meaning alone; нэ = 'source, eye'; анэ = 'mother'. It is a feminine sound.","functions":["-н = infinitive ending of verbs.","Word-initial н = starting point."],"user_interpretation":"Eye → seeing → direction: the eye's act of seeing goes from the eye to the seen object, so 'eye/source' (нэ) already contains 'toward'; hence нэ- as the prefix of motion toward (сынэкӀуэн 'I will go there/toward'). Consistent with Book 1 (eye as source and focus; нэ- 'toward the addressee')."},{"id":"р","letter":"р","type":"consonant","group":"р","ipa_editorial":"r","book_pronunciation":"Turkish 'r'; noisy, saw-toothed signal.","criterion":"purely functional","core":["emphasis","imposing a meaning","'the one who/that'","linking"],"meaning_en":"Easy to hear and attention-grabbing, so it points to a meaning and almost imposes it. No meaning alone; never word-initial. At a word end it reinforces the meaning and dictates its acceptance (ар 'that one', кӀуэр 'the one going', жэр 'runner'). Inside a word it emphasises the preceding group and links it to what follows (уэрсэр 'you and me', армырмэ 'one way or the other', Ӏуэрвэр 'chatterbox'). The book's only purely functional consonant.","functions":["-р = definite/emphatic suffix (nominaliser 'the one that ...').","-р- = linking infix."]}],"tests":{"judge":{"п":{"k":78,"n":120,"dk":6,"dn":29},"щӀ":{"k":17,"n":21,"dk":9,"dn":28},"с":{"k":37,"n":47,"dk":12,"dn":29},"къу":{"k":25,"n":32,"dk":11,"dn":31},"ку":{"k":6,"n":8,"dk":10,"dn":34},"кхъу":{"k":10,"n":10,"dk":3,"dn":34},"цӀ":{"k":20,"n":25,"dk":10,"dn":38},"хъ":{"k":6,"n":13,"dk":9,"dn":33},"къ":{"k":11,"n":25,"dk":9,"dn":32},"в":{"k":8,"n":10,"dk":8,"dn":29},"хь":{"k":37,"n":54,"dk":14,"dn":33},"ф":{"k":23,"n":26,"dk":12,"dn":39},"б":{"k":61,"n":76,"dk":8,"dn":25},"ху":{"k":25,"n":33,"dk":3,"dn":20},"лъ":{"k":49,"n":52,"dk":15,"dn":34},"ж":{"k":27,"n":37,"dk":15,"dn":42},"гь-дж":{"k":25,"n":32,"dk":6,"dn":36},"т":{"k":30,"n":44,"dk":12,"dn":36},"н":{"k":78,"n":93,"dk":6,"dn":27},"лӀ":{"k":7,"n":8,"dk":9,"dn":29},"г":{"k":5,"n":7,"dk":6,"dn":24},"гъу":{"k":29,"n":37,"dk":9,"dn":41},"гъ":{"k":21,"n":28,"dk":8,"dn":39},"кхъ":{"k":2,"n":3,"dk":1,"dn":35},"ш":{"k":46,"n":60,"dk":4,"dn":22},"л":{"k":23,"n":34,"dk":9,"dn":38},"жь":{"k":34,"n":41,"dk":13,"dn":39},"кӀ":{"k":17,"n":20,"dk":8,"dn":26},"щ":{"k":46,"n":70,"dk":5,"dn":17},"ц":{"k":8,"n":9,"dk":3,"dn":47},"хъу":{"k":6,"n":19,"dk":5,"dn":23},"гу":{"k":32,"n":40,"dk":10,"dn":29},"х":{"k":11,"n":19,"dk":8,"dn":20},"з":{"k":14,"n":22,"dk":11,"dn":32},"пӀ":{"k":8,"n":8,"dk":13,"dn":35},"фӀ":{"k":13,"n":13,"dk":7,"dn":36},"д":{"k":42,"n":53,"dk":15,"dn":38},"м":{"k":26,"n":62,"dk":7,"dn":40},"к-ч":{"k":5,"n":6,"dk":5,"dn":28},"кӀу":{"k":6,"n":10,"dk":10,"dn":33},"дз":{"k":18,"n":20,"dk":10,"dn":31},"р":{"k":12,"n":26,"dk":3,"dn":35},"тӀ":{"k":5,"n":5,"dk":12,"dn":32}},"judge_abstract":{"къу":{"k":10,"n":16,"dk":9,"dn":14},"ку":{"k":1,"n":2,"dk":8,"dn":17},"цӀ":{"k":3,"n":11,"dk":2,"dn":14},"в":{"k":0,"n":2,"dk":11,"dn":17},"п":{"k":38,"n":58,"dk":6,"dn":15},"б":{"k":15,"n":28,"dk":7,"dn":12},"ху":{"k":10,"n":14,"dk":5,"dn":13},"лъ":{"k":16,"n":23,"dk":12,"dn":22},"т":{"k":12,"n":28,"dk":5,"dn":15},"н":{"k":36,"n":52,"dk":8,"dn":11},"лӀ":{"k":4,"n":5,"dk":10,"dn":20},"хь":{"k":8,"n":18,"dk":8,"dn":16},"с":{"k":12,"n":22,"dk":5,"dn":8},"гъу":{"k":8,"n":15,"dk":11,"dn":20},"гъ":{"k":9,"n":15,"dk":3,"dn":17},"кхъ":{"k":0,"n":1,"dk":5,"dn":24},"ш":{"k":16,"n":27,"dk":3,"dn":9},"кӀ":{"k":6,"n":10,"dk":4,"dn":10},"л":{"k":11,"n":17,"dk":10,"dn":20},"хъ":{"k":2,"n":9,"dk":8,"dn":15},"гу":{"k":10,"n":13,"dk":4,"dn":10},"х":{"k":5,"n":7,"dk":9,"dn":10},"з":{"k":4,"n":9,"dk":8,"dn":14},"пӀ":{"k":6,"n":6,"dk":8,"dn":16},"жь":{"k":6,"n":18,"dk":4,"dn":19},"щ":{"k":11,"n":28,"dk":3,"dn":9},"ц":{"k":5,"n":5,"dk":5,"dn":23},"д":{"k":20,"n":25,"dk":11,"dn":18},"ж":{"k":12,"n":18,"dk":14,"dn":22},"к-ч":{"k":0,"n":2,"dk":3,"dn":15},"кӀу":{"k":4,"n":7,"dk":8,"dn":15},"дз":{"k":6,"n":8,"dk":6,"dn":14},"ф":{"k":12,"n":13,"dk":4,"dn":13},"хъу":{"k":7,"n":11,"dk":6,"dn":12},"кхъу":{"k":3,"n":3,"dk":5,"dn":20},"гь-дж":{"k":10,"n":17,"dk":4,"dn":13},"къ":{"k":3,"n":16,"dk":3,"dn":17},"щӀ":{"k":7,"n":10,"dk":6,"dn":10},"м":{"k":15,"n":39,"dk":1,"dn":13},"г":{"k":0,"n":1,"dk":6,"dn":14},"фӀ":{"k":2,"n":5,"dk":7,"dn":16},"р":{"k":10,"n":15,"dk":3,"dn":14},"тӀ":{"k":2,"n":2,"dk":6,"dn":15}}}};</script>
+<!--DATA:END-->
+
+<script>
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const L2C = { A: "А", a: "а", B: "В", E: "Е", e: "е", K: "К", k: "к", M: "М", H: "Н", O: "О", o: "о", P: "Р", p: "р", C: "С", c: "с", T: "Т", X: "Х", x: "х", Y: "У", y: "у" };
+  const norm = (t) => {
+    let s = String(t || "").replace(/[ӏІі]/g, "Ӏ").replace(/[Il1|](?=[Ѐ-ӿ])|(?<=[Ѐ-ӿ])[Il1|]/g, "Ӏ");
+    s = s.replace(/[A-Za-zЀ-ӿӀ]+/g, (tok) => /[Ѐ-ӿ]/.test(tok) ? tok.replace(/[AaBEeKkMHOoPpCcTXxYy]/g, (ch) => L2C[ch]) : tok);
+    return s.toLowerCase().replace(/ӏ/g, "Ӏ");
+  };
+
+  const DATA = window.__SOUNDS__ || { citation: "", sounds: [], tests: { judge: {}, judge_abstract: {} } };
+  const SOUNDS = DATA.sounds || [];
+  const TESTS = DATA.tests || { judge: {}, judge_abstract: {} };
+  const BY_ID = Object.fromEntries(SOUNDS.map((s) => [s.id, s]));
+  const CITATION = DATA.citation || "Ber Hikmet, Ses Anlamsal Temelinden Adıgece (Çerkezce) Etüd ve Öğrenim Kitabı, Ankara 2007";
+
+  const pct = (k, n) => n ? Math.round(100 * k / n) : 0;
+  const balAcc = (t) => {
+    if (!t || !t.n) return null;
+    const tpr = t.k / t.n;
+    return t.dn ? (tpr + (1 - t.dk / t.dn)) / 2 : tpr;
+  };
+
+  let view = "sounds";
+  let cat = "all";
+  let query = "";
+  let accSort = "abstract";
+  let visibleList = SOUNDS.slice();
+  let dialogList = SOUNDS.slice();
+  let activeId = null;
+
+  const dialog = $("#sound-dialog");
+  const dlgBody = $("#dlg-body");
+  const dlgPos = $("#dlg-pos");
+
+  /* Top-layer exit fallback for Firefox / Safari (per Modern Web Guidance) */
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) return false;
+    const probe = document.createElement("div");
+    probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = "none";
+    supportsDisplayTransition = getComputedStyle(probe).display === "block";
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+  function supportsTopLayerExit() {
+    return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+  }
+  async function closeTopLayer(el) {
+    if (!el.open) return;
+    if (!supportsTopLayerExit()) {
+      el.setAttribute("data-closing", "");
+      const animations = el.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 400)),
+        ]);
+      }
+      if (!el.hasAttribute("data-closing")) return;
+      el.removeAttribute("data-closing");
+    }
+    el.close();
+  }
+
+  /* Light-dismiss fallback where closedby="any" is unsupported (Safari) */
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, el) => {
+      const r = el.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+    dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) closeTopLayer(dialog); });
+  }
+
+  dialog.addEventListener("cancel", (e) => {
+    if (!supportsTopLayerExit()) {
+      e.preventDefault();
+      closeTopLayer(dialog);
+    }
+  });
+
+  dialog.addEventListener("close", () => {
+    dialog.removeAttribute("data-closing");
+    dialog.returnValue = "";
+    activeId = null;
+    const base = view === "accuracy" ? "#accuracy" : location.pathname + location.search;
+    history.replaceState(null, "", base);
+  });
+
+  $("#dlg-close").addEventListener("click", () => closeTopLayer(dialog));
+
+  function stepSound(delta) {
+    if (!activeId || !dialogList.length) return;
+    const idx = dialogList.findIndex((s) => s.id === activeId);
+    const next = dialogList[(idx + delta + dialogList.length) % dialogList.length];
+    if (next) renderDialog(next.id, false);
+  }
+  $("#dlg-prev").addEventListener("click", () => stepSound(-1));
+  $("#dlg-next").addEventListener("click", () => stepSound(1));
+
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); stepSound(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); stepSound(1); }
+  });
+
+  /* Render popup content */
+  function renderDialog(id, openModal, listOverride) {
+    const s = BY_ID[id];
+    if (!s) return;
+    if (listOverride) dialogList = listOverride;
+    activeId = id;
+    const isVowel = s.type.startsWith("vowel");
+    const idx = dialogList.findIndex((x) => x.id === id);
+    dlgPos.textContent = idx >= 0 ? `${idx + 1} / ${dialogList.length}` : "";
+
+    const facts = [
+      ["type", s.type],
+      ["group", s.group],
+      s.derived_from && ["from", s.derived_from],
+      s.ipa_editorial && ["IPA", s.ipa_editorial + " (editor)"],
+      s.book_pronunciation && ["book", s.book_pronunciation],
+    ].filter(Boolean).map(([k, v]) => `<span>${k} <b class="cy">${esc(v)}</b></span>`).join("");
+
+    const badges = [
+      s.gender && `<span class="chip">${esc(s.gender)}</span>`,
+      s.number != null && `<span class="chip">number ${esc(s.number)}</span>`,
+      s.criterion && `<span class="chip">${esc(s.criterion)}</span>`,
+    ].filter(Boolean).join("");
+
+    const wide = s.letter.length > 3 ? " wide" : "";
+    const vCls = isVowel ? " is-vowel" : "";
+
+    dlgBody.innerHTML = `
+      <div class="hero">
+        <div class="hero-glyph cy${vCls}${wide}">${esc(s.letter)}</div>
+        <h1 id="dlg-title">${esc((s.core || []).slice(0, 3).join(" · "))}</h1>
+        <div class="facts">${facts}</div>
+        ${badges ? `<div class="chips" style="margin-top:4px">${badges}</div>` : ""}
+      </div>
+
+      <section class="dlg-sec">
+        <div class="sec-head"><h2>Core meanings</h2></div>
+        <div class="chips">${(s.core || []).map((c) => `<span class="chip core${vCls}">${esc(c)}</span>`).join("")}</div>
+      </section>
+
+      <section class="dlg-sec">
+        <div class="sec-head"><h2>Meaning &amp; usage</h2></div>
+        <p class="prose cy">${esc(s.meaning_en)}</p>
+        ${(s.functions || []).length ? `<ul class="plain cy">${s.functions.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+        ${s.user_interpretation ? `<div class="callout cy"><b>Reading note.</b> ${esc(s.user_interpretation)}</div>` : ""}
+        ${s.editor_note ? `<div class="callout cy"><b>Editor’s note.</b> ${esc(s.editor_note)}</div>` : ""}
+        <p class="citation">Source: ${esc(CITATION)}.</p>
+      </section>
+    `;
+
+    dialog.scrollTop = 0;
+    history.replaceState(null, "", "#" + encodeURIComponent(id));
+    if (openModal && !dialog.open) {
+      dialog.removeAttribute("data-closing");
+      dialog.showModal();
+    }
+  }
+
+  /* Render fluid canvas */
+  function matches(s, q) {
+    if (cat === "vowel" && !s.type.startsWith("vowel")) return false;
+    if (cat === "consonant" && s.type.startsWith("vowel")) return false;
+    if (!q) return true;
+    const hay = [s.id, s.letter, s.group, s.ipa_editorial || "", ...(s.core || []), s.meaning_en || ""].join(" ");
+    return norm(hay).includes(q);
+  }
+
+  function renderCanvas() {
+    const q = norm(query.trim());
+    visibleList = SOUNDS.filter((s) => matches(s, q));
+
+    if (!visibleList.length) {
+      $("#canvas").innerHTML = `<div class="empty-state">No sounds match “${esc(query)}”. Try a Kabardian letter (e.g. н, п, кӀ) or an English meaning (e.g. eye, water, power).</div>`;
+      return;
+    }
+
+    const sections = [
+      { key: "vowel", title: "Vowels", items: visibleList.filter((s) => s.type.startsWith("vowel")) },
+      { key: "consonant", title: "Consonants", items: visibleList.filter((s) => !s.type.startsWith("vowel")) },
+    ].filter((sec) => sec.items.length > 0);
+
+    $("#canvas").innerHTML = sections.map((sec) => {
+      const groups = [];
+      sec.items.forEach((s) => {
+        let g = groups.find((x) => x.label === s.group);
+        if (!g) groups.push(g = { label: s.group, items: [] });
+        g.items.push(s);
+      });
+      const isVowel = sec.key === "vowel";
+      return `<section class="macro-section">
+        <div class="macro-head"><h2>${sec.title}</h2><span>${sec.items.length}</span></div>
+        <div class="canvas-flow">${groups.map((g) => `
+          <div class="family" style="flex-grow:${Math.max(1, g.items.length)}">
+            <div class="family-label"><span class="cy">${esc(g.label)}</span></div>
+            <div class="family-tiles">${g.items.map((s) => {
+              const ipa = s.ipa_editorial ? s.ipa_editorial.split(/[,;]/)[0].trim() : "";
+              const wide = s.letter.length > 3 ? " wide" : "";
+              return `<button type="button" class="tile${isVowel ? " is-vowel" : ""}" data-s="${esc(s.id)}">
+                <div class="tile-top">
+                  <span class="g cy${wide}">${esc(s.letter)}</span>
+                  ${ipa ? `<span class="ipa">${esc(ipa)}</span>` : ""}
+                </div>
+                <span class="c">${esc((s.core || [])[0] || "")}</span>
+              </button>`;
+            }).join("")}</div>
+          </div>`).join("")}
+        </div>
+      </section>`;
+    }).join("");
+
+    $$("#canvas .tile").forEach((b) => b.addEventListener("click", () => renderDialog(b.dataset.s, true, visibleList)));
+  }
+
+  /* Render Per sound: blind-judge balanced accuracy */
+  function renderAccuracy() {
+    const judge = TESTS.judge || {};
+    const abs = TESTS.judge_abstract || {};
+    const orderIdx = Object.fromEntries(SOUNDS.map((s, i) => [s.id, i]));
+    const ids = Object.keys(judge).filter((id) => judge[id] && judge[id].n >= 12 && BY_ID[id]);
+
+    if (accSort === "abstract") {
+      ids.sort((a, b) => (balAcc(abs[b]) ?? -1) - (balAcc(abs[a]) ?? -1) || (balAcc(judge[b]) ?? -1) - (balAcc(judge[a]) ?? -1));
+    } else if (accSort === "full") {
+      ids.sort((a, b) => (balAcc(judge[b]) ?? -1) - (balAcc(judge[a]) ?? -1) || (balAcc(abs[b]) ?? -1) - (balAcc(abs[a]) ?? -1));
+    } else {
+      ids.sort((a, b) => (orderIdx[a] ?? 999) - (orderIdx[b] ?? 999));
+    }
+
+    const accList = ids.map((id) => BY_ID[id]);
+    const bar = (v, cls) => v != null
+      ? `<div class="track"><span class="fill ${cls}" style="width:${(100 * v).toFixed(1)}%"></span><span class="half"></span></div>`
+      : `<div class="track"><span class="half"></span></div>`;
+    const fmtTip = (name, t, v) => t && t.n
+      ? `${name}: bal ${Math.round(v * 100)}% (hit ${t.k}/${t.n}=${pct(t.k, t.n)}%${t.dn ? `, decoy ${t.dk}/${t.dn}=${pct(t.dk, t.dn)}%` : ""})`
+      : "";
+
+    $("#acc-chart").innerHTML = `<div class="chart-axis"><div>Sound</div><div><span>0%</span><span>50%</span><span>100%</span></div><div style="text-align:right">Full · Abs</div></div>` +
+      ids.map((id) => {
+        const s = BY_ID[id], f = judge[id], a = abs[id];
+        const fb = balAcc(f), ab = balAcc(a);
+        const tip = [fmtTip("Full", f, fb), fmtTip("Abstract", a, ab)].filter(Boolean).join(" | ");
+        return `<button type="button" class="crow" data-s="${esc(id)}" title="${esc(tip)}">
+          <span class="crow-id"><span class="g cy">${esc(s.letter)}</span><span class="c">${esc((s.core || [])[0] || "")}</span></span>
+          <span class="crow-bars">${bar(fb, "")}${bar(ab, "alt")}</span>
+          <span class="crow-val"><b>${fb != null ? Math.round(fb * 100) + "%" : "–"}</b> · ${ab != null ? Math.round(ab * 100) + "%" : "–"}</span>
+        </button>`;
+      }).join("");
+
+    $$("#acc-chart .crow").forEach((b) => b.addEventListener("click", () => renderDialog(b.dataset.s, true, accList)));
+  }
+
+  function setView(nextView, pushHash) {
+    view = nextView === "accuracy" ? "accuracy" : "sounds";
+    $("#v-sounds").hidden = view !== "sounds";
+    $("#v-accuracy").hidden = view !== "accuracy";
+    $$(".view-tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === view)));
+    if (pushHash) {
+      history.replaceState(null, "", view === "accuracy" ? "#accuracy" : location.pathname + location.search);
+    }
+  }
+
+  /* Init */
+  const nV = SOUNDS.filter((s) => s.type.startsWith("vowel")).length;
+  const nC = SOUNDS.length - nV;
+  $(`.tab[data-cat="all"]`).textContent = `All (${SOUNDS.length})`;
+  $(`.tab[data-cat="vowel"]`).textContent = `Vowels (${nV})`;
+  $(`.tab[data-cat="consonant"]`).textContent = `Consonants (${nC})`;
+  $("#foot-cite").textContent = `Source: ${CITATION}.`;
+
+  $$(".view-tab").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, true)));
+
+  $$(".tab[data-cat]").forEach((b) => b.addEventListener("click", () => {
+    cat = b.dataset.cat;
+    $$(".tab[data-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderCanvas();
+  }));
+
+  $$(".sort-tab").forEach((b) => b.addEventListener("click", () => {
+    accSort = b.dataset.sort;
+    $$(".sort-tab").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderAccuracy();
+  }));
+
+  $("#q").addEventListener("input", (e) => {
+    query = e.target.value;
+    renderCanvas();
+  });
+
+  renderCanvas();
+  renderAccuracy();
+
+  /* Deep link support (#accuracy or #н) */
+  if (location.hash.length > 1) {
+    let raw = location.hash.slice(1);
+    try { raw = decodeURIComponent(raw); } catch {}
+    if (raw === "accuracy") setView("accuracy", false);
+    else if (BY_ID[raw]) renderDialog(raw, true, visibleList);
+  }
+})();
+</script>
+</body>
+</html>
